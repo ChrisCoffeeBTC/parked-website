@@ -1,50 +1,249 @@
-/* Page-specific styling; the existing flight model and controls are unchanged. */
-:root {
-  --bg: #091710;
-  --surface: #172e22;
-  --ink: #f2f0e5;
-  --muted: #bbc8b4;
-  --line: #344b3b;
-  --parked: #b9e48c;
-  --parked-dark: #b9e48c;
-  --parked-tint: #203b28;
-  --pin: #f6b562;
-  --font-display: 'Outfit', system-ui, sans-serif;
-  --font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+body {
+  background: var(--forest);
+  color: var(--paper);
 }
-#flight-sim { max-width: 1200px; width: calc(100% - 80px); padding: 60px 0 80px; }
-.sim-eyebrow { color: var(--green); }
-.sim-title { font-size: clamp(2.6rem, 5vw, 4rem); letter-spacing: -.045em; }
-.sim-sub { font-size: 1rem; max-width: 680px; line-height: 1.8; margin-bottom: 36px; }
-.sim-grid { grid-template-columns: 340px 1fr; gap: 28px; }
-.panel { padding: 24px; }
-.panel h2 { font-size: 1.5rem; margin-bottom: 20px; }
-.presets button { font-size: .86rem; min-height: 44px; padding: 9px 13px; }
-.ctl-row { font-size: .94rem; margin-bottom: 0; }
-input[type="range"] { min-height: 32px; margin-block: 0; }
-.btn { min-height: 48px; font-size: .94rem; }
-.btn-throw { background: var(--green); border-color: var(--green); }
-.btn-throw:hover { background: #cdf2a8; }
-.stats { grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.stat { padding: 14px; }
-.stat p { font-size: .8rem; margin-bottom: 7px; }
-.stat strong { font-size: 1.4rem; }
-.banner { background: var(--green); color: var(--deep); }
-.cta { border-color: #657e51; padding: 28px; gap: 22px; }
-.cta p { color: var(--sage); font-size: .94rem; margin-top: 10px; max-width: 630px; }
-.cta h3 { color: var(--cream); font-size: 1.5rem; }
-.cta a { min-height: 48px; background: var(--green); color: var(--deep); }
-.site-footer { border-top: 1px solid var(--line); }
-@media (max-width: 900px) {
-  #flight-sim { width: calc(100% - 48px); padding-top: 42px; }
-  .sim-grid { grid-template-columns: 1fr; }
-  .presets { gap: 8px; }
-  .ctl { margin-bottom: 12px; }
+#main {
+  max-width: 1160px;
 }
-@media (max-width: 640px) {
-  #flight-sim { width: calc(100% - 40px); padding: 34px 0 60px; }
-  .panel { padding: 20px; }
-  .stats { grid-template-columns: repeat(2, 1fr); }
-  .cta { padding: 22px; }
-  .cta a { width: 100%; text-align: center; }
+#flight-sim {
+  padding-block: clamp(42px, 5vw, 76px);
+}
+.eyebrow,
+.parked,
+output {
+  color: var(--lime);
+}
+h1 {
+  font-size: clamp(3.25rem, 6vw, 6rem);
+}
+.sim-sub {
+  max-width: 39em;
+  font-size: 1.085rem;
+  color: #d0e2d9;
+  margin: 18px 0 32px;
+}
+.sim-grid {
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.panel,
+.canvas-wrap,
+.stats {
+  background: #0b3932;
+  border: 1px solid #ffffff26;
+  border-radius: 24px;
+}
+.panel {
+  padding: clamp(18px, 2vw, 32px);
+}
+h2 {
+  font-size: clamp(2.25rem, 3.4vw, 3.5rem);
+}
+.panel h2 {
+  font-size: 2rem;
+  margin-bottom: 18px;
+}
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.presets button {
+  padding: 10px 12px;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  font-weight: 700;
+  border: 1px solid #ffffff3d;
+  flex: 1 0 max-content;
+  border-radius: 13px;
+}
+.presets span {
+  display: block;
+  font-size: 0.82rem;
+  margin-top: 3px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.presets button:hover,
+#clearBtn:hover {
+  background: #ffffff12;
+}
+.presets [aria-pressed='true'],
+.presets [aria-pressed='true']:hover {
+  background: var(--lime);
+  color: var(--night);
+  border-color: var(--lime);
+}
+.ctl-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-weight: 500;
+  font-size: 0.935rem;
+}
+.ctl {
+  margin-bottom: 8px;
+}
+input[type='range'] {
+  width: 100%;
+  height: 32px;
+  display: block;
+  accent-color: var(--lime);
+  margin: 0;
+}
+.panel .actions {
+  margin-top: 20px;
+  gap: 10px;
+}
+.panel .btn {
+  min-height: 49px;
+  padding: 12px 20px;
+}
+#throwBtn {
+  flex: 1;
+}
+#clearBtn {
+  border: 1px solid #ffffff4d;
+}
+.canvas-wrap {
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse 45% 100% at 50% 50%, #1a674d, #0a4036 90%, #0a352e);
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 705px;
+  object-fit: contain;
+}
+.banner {
+  position: absolute;
+  left: 50%;
+  top: 65%;
+  transform: translate(-50%, -50%) rotate(-5deg);
+  background: var(--lime);
+  color: var(--night);
+  display: none;
+  padding: 8px 28px 12px;
+  border-radius: 12px;
+  font: italic 800 clamp(2rem, 4vw, 4rem)/1 var(--display);
+}
+.banner.show {
+  display: block;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 18px;
+  padding: 24px;
+}
+.stat p {
+  font-size: 0.85rem;
+  color: #bdd9cc;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+.stat strong {
+  font: italic 800 clamp(1.5rem, 2.25vw, 2.5rem)/1.1 var(--display);
+  text-transform: uppercase;
+}
+.sim-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  border-top: 1px solid #ffffff35;
+  padding: 52px 0;
+}
+@media (max-width: 1060px) {
+  .sim-grid {
+    grid-template-columns: 315px 1fr;
+    gap: 15px;
+  }
+  .results {
+    position: sticky;
+    top: 15px;
+  }
+  .stats {
+    padding: 16px;
+    gap: 10px;
+  }
+  .stat p {
+    font-size: 0.78rem;
+  }
+}
+@media (max-width: 870px) {
+  #main {
+    max-width: 620px;
+  }
+  .sim-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .results {
+    position: static;
+  }
+  .panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 20px;
+  }
+  .panel h2,
+  .presets,
+  .actions,
+  .ctl:has(#pin) {
+    grid-column: 1/-1;
+  }
+  .panel h2,
+  .presets {
+    margin-bottom: 10px;
+  }
+  .panel .actions {
+    margin-top: 6px;
+  }
+  .ctl {
+    margin-bottom: 0;
+  }
+  .ctl-row {
+    font-size: 0.835rem;
+  }
+  .sim-sub {
+    font-size: 1rem;
+  }
+  .presets button {
+    padding: 10px 8px;
+  }
+}
+@media (max-width: 540px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .panel {
+    gap: 5px 12px;
+  }
+  .ctl-row {
+    display: block;
+    line-height: 1.25;
+  }
+  .ctl-row label,
+  .ctl-row output {
+    display: block;
+  }
+  .ctl-row output {
+    font-size: 0.9rem;
+    margin-top: 3px;
+  }
+  .panel .actions {
+    gap: 8px;
+  }
+  .panel .btn {
+    padding: 10px 14px;
+  }
 }

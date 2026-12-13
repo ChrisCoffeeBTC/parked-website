@@ -1,0 +1,10 @@
+.git/**
+.gitignore
+.github/**
+.wrangler/**
+.dev.vars*
+.env*
+node_modules/**
+wrangler.jsonc
+.assetsignore
+qa/**
